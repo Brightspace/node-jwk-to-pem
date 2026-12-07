@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [8, 10, 12, 14, 16, 18, 20, 22]
+        node: [8, 10, 12, 14, 16, 18, 20, 22, 24, 26]
     steps:
       - uses: Brightspace/third-party-actions@actions/checkout
 
@@ -41,13 +41,9 @@ jobs:
 
       - uses: Brightspace/setup-node@main
         with:
-          node-version: 22
+          node-version: 26
           d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
       - run: npm install
-      - run: |
-          npm config set '//registry.npmjs.org/:_authToken=${NPM_TOKEN}'
-          npm publish --provenance --access public
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --provenance --access public --registry https://registry.npmjs.org/
 
