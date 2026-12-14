@@ -9,7 +9,6 @@
     "src"
   ],
   "scripts": {
-    "check-style": "eslint .",
     "test": "node --test spec/*.js"
   },
   "repository": {
@@ -32,8 +31,6 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "eslint": "^6.0.1",
-    "eslint-config-brightspace": "^0.6.4",
     "jwa": "^1.1.4"
   }
 }

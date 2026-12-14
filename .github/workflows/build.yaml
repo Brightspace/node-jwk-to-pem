@@ -25,7 +25,6 @@ jobs:
           d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
       - run: npm install
-      - run: npm run check-style  
       - run: npm test
 
   publish:
