@@ -77,7 +77,7 @@ describe('ecdsa', function() {
 			var priv = jwkToPem(jwk, { private: true }),
 				pub = jwkToPem(jwk);
 
-			var alg = jwa('es256'),
+			var alg = jwa('ES256'),
 				input = Buffer.from('stuff n\' things', 'utf8');
 
 			strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
@@ -157,7 +157,7 @@ describe('ecdsa', function() {
 			var priv = jwkToPem(jwk, { private: true }),
 				pub = jwkToPem(jwk);
 
-			var alg = jwa('es384'),
+			var alg = jwa('ES384'),
 				input = Buffer.from('stuff n\' things', 'utf8');
 
 			strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
@@ -241,7 +241,7 @@ describe('ecdsa', function() {
 			var priv = jwkToPem(jwk, { private: true }),
 				pub = jwkToPem(jwk);
 
-			var alg = jwa('es512'),
+			var alg = jwa('ES512'),
 				input = Buffer.from('stuff n\' things', 'utf8');
 
 			strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
