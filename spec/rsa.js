@@ -118,7 +118,7 @@ describe('rsa', function() {
 		var priv = jwkToPem(jwk, { private: true }),
 			pub = jwkToPem(jwk);
 
-		var alg = jwa('rs256'),
+		var alg = jwa('RS256'),
 			input = Buffer.from('stuff n\' things', 'utf8');
 
 		strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
