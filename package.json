@@ -10,7 +10,7 @@
   ],
   "scripts": {
     "check-style": "eslint .",
-    "test": "nyc --all --include src --reporter=text-summary -- mocha spec"
+    "test": "mocha spec"
   },
   "repository": {
     "type": "git",
@@ -36,7 +36,6 @@
     "eslint": "^6.0.1",
     "eslint-config-brightspace": "^0.6.4",
     "jwa": "^1.1.4",
-    "mocha": "^6.2.0",
-    "nyc": "^14.1.1"
+    "mocha": "^6.2.0"
   }
 }
