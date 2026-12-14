@@ -31,22 +31,21 @@ jobs:
     if: github.ref_type == 'tag'
     needs: test
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 20
+
     permissions:
       contents: read
       id-token: write
+
+    environment: publish
+
     steps:
       - uses: Brightspace/third-party-actions@actions/checkout
 
       - uses: Brightspace/setup-node@main
         with:
-          node-version: 22
+          node-version: 26
           d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
 
-      - run: npm install
-      - run: |
-          npm config set '//registry.npmjs.org/:_authToken=${NPM_TOKEN}'
-          npm publish --provenance --access public
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --provenance --access public --registry https://registry.npmjs.org/
