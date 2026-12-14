@@ -1,7 +1,7 @@
 'use strict';
 
+var { throws } = require('node:assert');
 var { describe, it } = require('node:test');
-var expect = require('chai').expect;
 
 var jwkToPem = require('..');
 
@@ -11,7 +11,7 @@ describe('should throw for', function() {
 			return jwkToPem('hi');
 		}
 
-		expect(fn).to.throw(TypeError);
+		throws(fn, TypeError);
 	});
 
 	it('null', function() {
@@ -19,7 +19,7 @@ describe('should throw for', function() {
 			return jwkToPem(null);
 		}
 
-		expect(fn).to.throw(TypeError);
+		throws(fn, TypeError);
 	});
 
 	it('non string key type', function() {
@@ -27,7 +27,7 @@ describe('should throw for', function() {
 			return jwkToPem({ kty: {} });
 		}
 
-		expect(fn).to.throw(TypeError);
+		throws(fn, TypeError);
 	});
 
 	it('unknown key type', function() {
@@ -35,6 +35,6 @@ describe('should throw for', function() {
 			return jwkToPem({ kty: 'foozleberries' });
 		}
 
-		expect(fn).to.throw(/"foozleberries"/);
+		throws(fn, /"foozleberries"/);
 	});
 });

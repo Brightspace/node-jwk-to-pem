@@ -1,8 +1,8 @@
 'use strict';
 
+var { strictEqual, throws } = require('node:assert');
 var { describe, it } = require('node:test');
-var expect = require('chai').expect,
-	jwa = require('jwa');
+var jwa = require('jwa');
 
 var jwkToPem = require('..');
 
@@ -26,7 +26,7 @@ describe('rsa', function() {
 			+ '-----END PUBLIC KEY-----\n'
 		;
 
-		expect(jwkToPem(jwk)).to.equal(expected);
+		strictEqual(jwkToPem(jwk), expected);
 	});
 
 	it('should convert a private JWK to a public PEM', function() {
@@ -53,7 +53,7 @@ describe('rsa', function() {
 			+ 'gwIDAQAB\n'
 			+ '-----END PUBLIC KEY-----\n';
 
-		expect(jwkToPem(jwk)).to.equal(expected);
+		strictEqual(jwkToPem(jwk), expected);
 	});
 
 	it('should convert a private JWK to a pribate PEM when private option is specified', function() {
@@ -99,7 +99,7 @@ describe('rsa', function() {
 			+ 'YItdldUKGzO6Ia6zTKhAVRU=\n'
 			+ '-----END PRIVATE KEY-----\n';
 
-		expect(jwkToPem(jwk, { private: true })).to.equal(expected);
+		strictEqual(jwkToPem(jwk, { private: true }), expected);
 	});
 
 	it('should round-trip sign/verify with public and private keys', function() {
@@ -121,7 +121,7 @@ describe('rsa', function() {
 		var alg = jwa('rs256'),
 			input = Buffer.from('stuff n\' things', 'utf8');
 
-		expect(alg.verify(input, alg.sign(input, priv), pub)).to.be.true;
+		strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
 	});
 
 	describe('should throw for', function() {
@@ -132,7 +132,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string n', function() {
@@ -142,7 +142,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing e', function() {
@@ -152,7 +152,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string e', function() {
@@ -162,7 +162,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing d when private', function() {
@@ -172,7 +172,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string d when private', function() {
@@ -182,7 +182,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing p when private', function() {
@@ -192,7 +192,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string p when private', function() {
@@ -202,7 +202,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing q when private', function() {
@@ -212,7 +212,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string q when private', function() {
@@ -222,7 +222,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing dp when private', function() {
@@ -232,7 +232,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string dp when private', function() {
@@ -242,7 +242,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing dq when private', function() {
@@ -252,7 +252,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string dq when private', function() {
@@ -262,7 +262,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing qi when private', function() {
@@ -272,7 +272,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string qi when private', function() {
@@ -282,7 +282,7 @@ describe('rsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 	});
 });

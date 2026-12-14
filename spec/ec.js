@@ -1,8 +1,8 @@
 'use strict';
 
+var { strictEqual, throws } = require('node:assert');
 var { describe, it } = require('node:test');
-var expect = require('chai').expect,
-	jwa = require('jwa');
+var jwa = require('jwa');
 
 var jwkToPem = require('..');
 
@@ -23,7 +23,7 @@ describe('ecdsa', function() {
 				+ '-----END PUBLIC KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk)).to.equal(expected);
+			strictEqual(jwkToPem(jwk), expected);
 		});
 
 		it('should convert a private JWK to a public PEM', function() {
@@ -42,7 +42,7 @@ describe('ecdsa', function() {
 				+ '-----END PUBLIC KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk)).to.equal(expected);
+			strictEqual(jwkToPem(jwk), expected);
 		});
 
 		it('should convert a private JWK to a private PEM when private option is specified', function() {
@@ -62,7 +62,7 @@ describe('ecdsa', function() {
 				+ '-----END PRIVATE KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk, { private: true })).to.equal(expected);
+			strictEqual(jwkToPem(jwk, { private: true }), expected);
 		});
 
 		it('should round-trip sign/verify with public and private keys', function() {
@@ -80,7 +80,7 @@ describe('ecdsa', function() {
 			var alg = jwa('es256'),
 				input = Buffer.from('stuff n\' things', 'utf8');
 
-			expect(alg.verify(input, alg.sign(input, priv), pub)).to.be.true;
+			strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
 		});
 	});
 
@@ -101,7 +101,7 @@ describe('ecdsa', function() {
 				+ '-----END PUBLIC KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk)).to.equal(expected);
+			strictEqual(jwkToPem(jwk), expected);
 		});
 
 		it('should convert a private JWK to a public PEM', function() {
@@ -121,7 +121,7 @@ describe('ecdsa', function() {
 				+ '-----END PUBLIC KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk)).to.equal(expected);
+			strictEqual(jwkToPem(jwk), expected);
 		});
 
 		it('should convert a private JWK to a private PEM when private option is specified', function() {
@@ -142,7 +142,7 @@ describe('ecdsa', function() {
 				+ '-----END PRIVATE KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk, { private: true })).to.equal(expected);
+			strictEqual(jwkToPem(jwk, { private: true }), expected);
 		});
 
 		it('should round-trip sign/verify with public and private keys', function() {
@@ -160,7 +160,7 @@ describe('ecdsa', function() {
 			var alg = jwa('es384'),
 				input = Buffer.from('stuff n\' things', 'utf8');
 
-			expect(alg.verify(input, alg.sign(input, priv), pub)).to.be.true;
+			strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
 		});
 	});
 
@@ -182,7 +182,7 @@ describe('ecdsa', function() {
 				+ '-----END PUBLIC KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk)).to.equal(expected);
+			strictEqual(jwkToPem(jwk), expected);
 		});
 
 		it('should convert a private JWK to a public PEM', function() {
@@ -203,7 +203,7 @@ describe('ecdsa', function() {
 				+ '-----END PUBLIC KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk)).to.equal(expected);
+			strictEqual(jwkToPem(jwk), expected);
 		});
 
 		it('should convert a private JWK to a private PEM when private option is specified', function() {
@@ -226,7 +226,7 @@ describe('ecdsa', function() {
 				+ '-----END PRIVATE KEY-----\n'
 			;
 
-			expect(jwkToPem(jwk, { private: true })).to.equal(expected);
+			strictEqual(jwkToPem(jwk, { private: true }), expected);
 		});
 
 		it('should round-trip sign/verify with public and private keys', function() {
@@ -244,7 +244,7 @@ describe('ecdsa', function() {
 			var alg = jwa('es512'),
 				input = Buffer.from('stuff n\' things', 'utf8');
 
-			expect(alg.verify(input, alg.sign(input, priv), pub)).to.be.true;
+			strictEqual(alg.verify(input, alg.sign(input, priv), pub), true);
 		});
 	});
 
@@ -256,7 +256,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string crv', function() {
@@ -266,7 +266,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing x', function() {
@@ -276,7 +276,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string x', function() {
@@ -286,7 +286,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('missing y', function() {
@@ -296,7 +296,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string y', function() {
@@ -306,7 +306,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('unknown curve', function() {
@@ -316,7 +316,8 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(
+			throws(
+				fn,
 				parseInt(process.versions.node.split('.')[0], 10) < 24
 					? /key.crv/
 					: /Invalid EC curve name/
@@ -330,7 +331,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk);
 			}
 
-			expect(fn).to.throw(/Invalid JWK EC key/);
+			throws(fn, /Invalid JWK EC key/);
 		});
 
 		it('missing d when private is enabled', function() {
@@ -340,7 +341,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 
 		it('non-string d when private is enabled', function() {
@@ -350,7 +351,7 @@ describe('ecdsa', function() {
 				return jwkToPem(jwk, { private: true });
 			}
 
-			expect(fn).to.throw(TypeError);
+			throws(fn, TypeError);
 		});
 	});
 });
