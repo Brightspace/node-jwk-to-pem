@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [16, 18, 20, 22, 24, 26]
+        node: [18, 20, 22, 24, 26]
     steps:
       - uses: Brightspace/third-party-actions@actions/checkout
 
