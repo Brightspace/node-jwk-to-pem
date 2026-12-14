@@ -1,12 +1,9 @@
 'use strict';
 
+var { describe, it } = require('node:test');
 var Buffer = require('safe-buffer').Buffer,
 	expect = require('chai').expect,
-	jwa = require('jwa'),
-	mocha = require('mocha');
-
-var describe = mocha.describe,
-	it = mocha.it;
+	jwa = require('jwa');
 
 var jwkToPem = require('..');
 

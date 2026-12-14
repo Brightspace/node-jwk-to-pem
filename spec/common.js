@@ -1,10 +1,7 @@
 'use strict';
 
-var expect = require('chai').expect,
-	mocha = require('mocha');
-
-var describe = mocha.describe,
-	it = mocha.it;
+var { describe, it } = require('node:test');
+var expect = require('chai').expect;
 
 var jwkToPem = require('..');
 

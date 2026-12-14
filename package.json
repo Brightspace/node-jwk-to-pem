@@ -10,7 +10,7 @@
   ],
   "scripts": {
     "check-style": "eslint .",
-    "test": "mocha spec"
+    "test": "node --test spec/*.js"
   },
   "repository": {
     "type": "git",
@@ -35,7 +35,6 @@
     "chai": "^4.2.0",
     "eslint": "^6.0.1",
     "eslint-config-brightspace": "^0.6.4",
-    "jwa": "^1.1.4",
-    "mocha": "^6.2.0"
+    "jwa": "^1.1.4"
   }
 }
